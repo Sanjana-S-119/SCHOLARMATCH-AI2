@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% from 'partials/_macros.html' import loading %}
+{% block title %}Manage scholarships — ScholarMatch AI{% endblock %}
+{% block main_class %}dashboard-main{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><h1 class="h3 fw-bold mb-0">Scholarship management</h1><a class="btn btn-primary btn-sm" href="{{ url_for('admin.admin_add_scholarship_page') }}"><i class="bi bi-plus-lg me-1"></i>Add scholarship</a></div>
+  <div class="card filter-card mb-3"><div class="card-body row g-2 align-items-end">
+    <div class="col-md-5"><label class="form-label small">Search</label><input class="form-control form-control-sm" id="q" placeholder="Name or provider"></div>
+    <div class="col-md-2"><label class="form-label small">Status</label><select class="form-select form-select-sm" id="status"><option value="">All</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="verified">Verified</option><option value="expired">Expired</option></select></div>
+    <div class="col-md-2"><label class="form-label small">Level</label><select class="form-select form-select-sm" id="level"><option value="">All</option><option>Class 10</option><option>Class 12</option><option>Diploma</option><option>Undergraduate</option><option>Postgraduate</option><option>Doctorate</option></select></div>
+    <div class="col-md-3 d-flex gap-2"><button class="btn btn-sm btn-primary w-100" id="applyFilters">Apply</button><button class="btn btn-sm btn-outline-secondary" id="resetFilters">Reset</button></div>
+  </div></div>
+  <div id="adminAlert"></div>
+  {{ loading(id='adminLoading', label='Loading scholarships…') }}
+  <div class="card" id="adminTableCard" style="display:none"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Scholarship</th><th>Provider</th><th>Status</th><th>Deadline</th><th class="text-end">Actions</th></tr></thead><tbody id="adminRows"></tbody></table></div><div class="card-footer bg-white"><div class="d-flex justify-content-between align-items-center"><span class="small text-muted" id="adminTotal"></span><div class="btn-group btn-group-sm" id="adminPages"></div></div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

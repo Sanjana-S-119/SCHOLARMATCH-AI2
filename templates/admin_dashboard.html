@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% from 'partials/_macros.html' import loading %}
+{% block title %}Admin dashboard — ScholarMatch AI{% endblock %}
+{% block main_class %}dashboard-main{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div><h1 class="h3 fw-bold mb-1">Administrator dashboard</h1><p class="text-muted mb-0">Database-backed overview and management.</p></div>
+    <div class="d-flex gap-2"><a class="btn btn-primary btn-sm" href="{{ url_for('admin.admin_add_scholarship_page') }}"><i class="bi bi-plus-lg me-1"></i>Add scholarship</a><a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin.admin_students_page') }}">Manage students</a><a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin.admin_applications_page') }}">Applications</a></div>
+  </div>
+  <div id="adminAlert"></div>
+  {{ loading(id='adminLoading', label='Loading administrator data…') }}
+  <div id="adminContent" style="display:none">
+    <div class="row g-3 mb-4">
+      <div class="col-md-6 col-xl-3"><div class="card stat-card"><div class="card-body"><div class="stat-value" id="statTotal">0</div><div class="stat-label">Total scholarships</div></div></div></div>
+      <div class="col-md-6 col-xl-3"><div class="card stat-card"><div class="card-body"><div class="stat-value" id="statActive">0</div><div class="stat-label">Active</div></div></div></div>
+      <div class="col-md-6 col-xl-3"><div class="card stat-card"><div class="card-body"><div class="stat-value" id="statVerified">0</div><div class="stat-label">Verified</div></div></div></div>
+      <div class="col-md-6 col-xl-3"><div class="card stat-card"><div class="card-body"><div class="stat-value" id="statStudents">0</div><div class="stat-label">Student accounts</div></div></div></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-7"><div class="card h-100"><div class="card-header bg-white"><h5 class="mb-0">Recently added scholarships</h5></div><div class="card-body" id="recentScholarships"></div></div></div>
+      <div class="col-lg-5"><div class="card h-100"><div class="card-header bg-white"><h5 class="mb-0">Recent registrations</h5></div><div class="card-body" id="recentUsers"></div></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

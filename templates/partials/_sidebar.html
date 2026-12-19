@@ -1,0 +1,11 @@
+<aside class="dashboard-sidebar">
+  <div class="sidebar-title">Student workspace</div>
+  <a class="sidebar-link {% if active == 'dashboard' %}active{% endif %}" href="{{ url_for('student.dashboard_page') }}"><i class="bi bi-grid-1x2 me-2"></i>Overview</a>
+  <a class="sidebar-link {% if active == 'scholarships' %}active{% endif %}" href="{{ url_for('scholarships.scholarships_page') }}"><i class="bi bi-search me-2"></i>Discover scholarships</a>
+  <a class="sidebar-link {% if active == 'recommendations' %}active{% endif %}" href="{{ url_for('recommendations.recommendations_page') }}"><i class="bi bi-stars me-2"></i>My matches</a>
+  <a class="sidebar-link {% if active == 'saved' %}active{% endif %}" href="{{ url_for('scholarships.saved_page') }}"><i class="bi bi-bookmark me-2"></i>Saved</a>
+  <a class="sidebar-link {% if active == 'applications' %}active{% endif %}" href="{{ url_for('applications.applications_page') }}"><i class="bi bi-clipboard-check me-2"></i>Applications</a>
+  <div class="sidebar-title mt-4">Account</div>
+  <a class="sidebar-link {% if active == 'profile' %}active{% endif %}" href="{{ url_for('student.profile_page') }}"><i class="bi bi-person me-2"></i>Profile</a>
+  <a class="sidebar-link {% if active == 'education' %}active{% endif %}" href="{{ url_for('student.education_page') }}"><i class="bi bi-book me-2"></i>Education</a>
+</aside>

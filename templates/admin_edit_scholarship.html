@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% from 'partials/_macros.html' import loading %}
+{% from 'partials/_scholarship_form.html' import scholarship_form %}
+{% block title %}Edit scholarship — ScholarMatch AI{% endblock %}
+{% block main_class %}dashboard-main{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 1100px">
+  <a class="small text-decoration-none" href="{{ url_for('admin.admin_scholarships_page') }}"><i class="bi bi-arrow-left me-1"></i>Back to management</a>
+  <h1 class="h3 fw-bold mt-3 mb-1">Edit scholarship</h1>
+  <p class="text-muted">Changes are written directly to MongoDB and audited.</p>
+  <div id="adminAlert"></div>
+  {{ loading(id='formLoading', label='Loading scholarship record…') }}
+  <div class="card" id="formCard" style="display:none"><div class="card-body">{{ scholarship_form('edit') }}</div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% from 'partials/_macros.html' import loading, empty_state, verification_badge %}
+{% block title %}Discover scholarships — ScholarMatch AI{% endblock %}
+{% block main_class %}dashboard-main{% endblock %}
+{% set active = 'scholarships' %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row g-0">
+    <div class="col-lg-2">{% include 'partials/_sidebar.html' %}</div>
+    <div class="col-lg-10 p-3 p-lg-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div><h1 class="h3 fw-bold mb-1">Discover scholarships</h1><p class="text-muted mb-0">All filters query live verified records.</p></div>
+        <span class="badge bg-primary-subtle text-primary" id="resultCount">0 results</span>
+      </div>
+      <div class="card filter-card mb-4">
+        <div class="card-body">
+          <form id="filterForm" class="row g-2 align-items-end">
+            <div class="col-md-4"><label class="form-label small" for="q">Search name or provider</label><input class="form-control form-control-sm" id="q" placeholder="e.g. merit scholarship"></div>
+            <div class="col-md-2"><label class="form-label small" for="level">Education level</label><select class="form-select form-select-sm" id="level"><option value="">All</option><option>Class 10</option><option>Class 12</option><option>Diploma</option><option>Undergraduate</option><option>Postgraduate</option><option>Doctorate</option><option>Other</option></select></div>
+            <div class="col-md-2"><label class="form-label small" for="category">Category</label><select class="form-select form-select-sm" id="category"><option value="">All</option><option>Merit</option><option>Need-based</option><option>Government</option><option>State</option><option>Corporate</option><option>Other</option></select></div>
+            <div class="col-md-2"><label class="form-label small" for="state">State</label><input class="form-control form-control-sm" id="state" placeholder="e.g. Kerala"></div>
+            <div class="col-md-2"><label class="form-label small" for="status">Status</label><select class="form-select form-select-sm" id="status"><option value="">Active</option><option value="open">Open now</option><option value="verified">Verified</option><option value="expired">Expired</option><option value="inactive">Inactive</option></select></div>
+            <div class="col-md-2"><label class="form-label small" for="income">Income limit ≥ (INR)</label><input type="number" min="0" class="form-control form-control-sm" id="income"></div>
+            <div class="col-md-2"><label class="form-label small" for="percentage">Min % ≤</label><input type="number" min="0" max="100" class="form-control form-control-sm" id="percentage"></div>
+            <div class="col-md-2"><label class="form-label small" for="sort">Sort by</label><select class="form-select form-select-sm" id="sort"><option value="newest">Newest</option><option value="deadline">Deadline</option><option value="name">Name</option><option value="provider">Provider</option><option value="amount">Income limit</option></select></div>
+            <div class="col-md-2 d-flex gap-2"><button class="btn btn-primary btn-sm w-100" type="submit"><i class="bi bi-funnel me-1"></i>Apply</button><button class="btn btn-outline-secondary btn-sm" type="button" id="resetFilters">Reset</button></div>
+          </form>
+        </div>
+      </div>
+      <div id="scholarshipAlert"></div>
+      {{ loading(id='scholarshipLoading', label='Searching scholarships…') }}
+      <div class="row g-3" id="scholarshipGrid" style="display:none"></div>
+      <nav class="mt-4" id="paginationNav" style="display:none"><ul class="pagination pagination-sm justify-content-center" id="pagination"></ul></nav>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/scholarships.js') }}"></script>{% endblock %}

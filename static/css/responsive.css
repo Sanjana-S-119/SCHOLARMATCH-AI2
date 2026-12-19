@@ -1,0 +1,18 @@
+@media (max-width: 991.98px) {
+  .dashboard-sidebar { border-right: 0; border-bottom: 1px solid var(--border); min-height: auto; display: flex; flex-wrap: wrap; gap: .25rem; padding: .75rem; }
+  .dashboard-sidebar .sidebar-title { width: 100%; padding: .25rem .5rem; }
+  .sidebar-link { flex: 1 1 auto; min-width: 150px; font-size: .85rem; }
+  .hero-section { padding: 2.5rem 0; }
+  .hero-card { margin-top: 1rem; }
+}
+
+@media (max-width: 767.98px) {
+  .hero-title { font-size: 2rem; }
+  .auth-card { margin: 1rem auto; padding: .5rem; }
+  .stat-value { font-size: 1.5rem; }
+  .condition-row { grid-template-columns: 1fr 1fr; }
+  .navbar .btn { width: 100%; }
+  #toast-root { left: 12px; right: 12px; max-width: none; }
+  .table-responsive { font-size: .85rem; }
+  .card-body { padding: 1rem; }
+}

@@ -1,0 +1,10 @@
+.dashboard-main { min-height: 70vh; }
+.dashboard-sidebar { background: #fff; border-right: 1px solid var(--border); padding: 1.25rem .75rem; min-height: 100%; }
+.sidebar-title { text-transform: uppercase; letter-spacing: .06em; font-size: .7rem; font-weight: 800; color: #94a3b8; padding: .5rem .75rem; }
+.sidebar-link { display: flex; align-items: center; padding: .65rem .75rem; border-radius: 9px; color: #475569; font-size: .9rem; font-weight: 500; margin-bottom: .2rem; }
+.sidebar-link:hover { background: #f1f5f9; color: var(--primary); }
+.sidebar-link.active { background: #e0e7ff; color: var(--primary-dark); font-weight: 700; }
+
+@media (min-width: 992px) {
+  .dashboard-sidebar { position: sticky; top: 65px; height: calc(100vh - 65px); overflow-y: auto; }
+}

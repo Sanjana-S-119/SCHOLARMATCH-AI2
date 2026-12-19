@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% from 'partials/_macros.html' import loading %}
+{% block title %}My applications — ScholarMatch AI{% endblock %}
+{% block main_class %}dashboard-main{% endblock %}
+{% set active = 'applications' %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row g-0">
+    <div class="col-lg-2">{% include 'partials/_sidebar.html' %}</div>
+    <div class="col-lg-10 p-3 p-lg-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div><h1 class="h3 fw-bold mb-1">Application tracker</h1><p class="text-muted mb-0">These are personal tracking records — not submissions to external portals.</p></div>
+        <a class="btn btn-primary btn-sm" href="{{ url_for('scholarships.scholarships_page') }}"><i class="bi bi-plus-lg me-1"></i>Track a scholarship</a>
+      </div>
+      <div class="card filter-card mb-3"><div class="card-body d-flex flex-wrap gap-2 align-items-center">
+        <label class="form-label small mb-0" for="statusFilter">Status</label>
+        <select class="form-select form-select-sm w-auto" id="statusFilter"><option value="">All statuses</option>{% for s in ['Interested','Preparing Documents','Ready to Apply','Applied','Under Review','Approved','Rejected'] %}<option>{{ s }}</option>{% endfor %}</select>
+        <span class="badge bg-light text-dark border" id="appCount">0 records</span>
+      </div></div>
+      <div id="appAlert"></div>
+      {{ loading(id='appLoading', label='Loading application records…') }}
+      <div id="appList" style="display:none"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/applications.js') }}"></script>{% endblock %}

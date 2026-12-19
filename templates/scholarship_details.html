@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% from 'partials/_macros.html' import loading, verification_badge, status_badge %}
+{% block title %}Scholarship details — ScholarMatch AI{% endblock %}
+{% block main_class %}dashboard-main{% endblock %}
+{% set active = 'scholarships' %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row g-0">
+    <div class="col-lg-2">{% include 'partials/_sidebar.html' %}</div>
+    <div class="col-lg-10 p-3 p-lg-4">
+      <a href="{{ url_for('scholarships.scholarships_page') }}" class="small text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Back to scholarships</a>
+      <div id="detailAlert" class="mt-3"></div>
+      {{ loading(id='detailLoading', label='Loading scholarship details…') }}
+      <div id="detailContent" style="display:none">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+          <div><h1 class="h3 fw-bold mb-1" id="detailName"></h1><p class="text-muted mb-1" id="detailProvider"></p><div id="detailBadges" class="d-flex flex-wrap gap-2"></div></div>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-outline-primary btn-sm" id="saveBtn"><i class="bi bi-bookmark me-1"></i>Save</button>
+            <button class="btn btn-outline-secondary btn-sm" id="checkBtn"><i class="bi bi-stars me-1"></i>Check my eligibility</button>
+            <button class="btn btn-primary btn-sm" id="trackBtn"><i class="bi bi-clipboard-plus me-1"></i>Track application</button>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="card mb-4"><div class="card-body"><h5>About this scholarship</h5><p id="detailDescription" class="mb-0"></p></div></div>
+            <div class="card mb-4"><div class="card-body"><h5>Eligibility criteria</h5><div id="detailEligibility"></div><h6 class="mt-4">Additional conditions</h6><div id="detailConditions"></div><h6 class="mt-4">Required documents</h6><div id="detailDocuments"></div></div></div>
+            <div class="card mb-4"><div class="card-body"><h5>Eligibility check result</h5><div id="eligibilityResult"><p class="text-muted small mb-0">Run the checker to see why this scholarship matches (or does not).</p></div></div></div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card mb-4"><div class="card-body"><h5>Key facts</h5><dl class="row mb-0 small" id="detailFacts"></dl></div></div>
+            <div class="card"><div class="card-body"><h5>Official links</h5><div id="detailLinks" class="d-grid gap-2"></div><p class="small text-muted mt-3 mb-0">Applications are submitted on the official website. ScholarMatch AI only tracks your progress.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/scholarships.js') }}"></script>{% endblock %}

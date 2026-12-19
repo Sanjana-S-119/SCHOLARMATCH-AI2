@@ -1,0 +1,35 @@
+{% macro scholarship_form(mode) %}
+<form id="scholarshipForm" novalidate>
+  <div class="row g-3">
+    <div class="col-md-8"><label class="form-label" for="scholarship_name">Scholarship name *</label><input class="form-control" id="scholarship_name" required><div class="invalid-feedback" data-for="scholarship_name"></div></div>
+    <div class="col-md-4"><label class="form-label" for="scholarship_category">Scholarship category *</label><input class="form-control" id="scholarship_category" list="categoryOptions" required><datalist id="categoryOptions"><option value="Merit"></option><option value="Need-based"></option><option value="Government"></option><option value="State"></option><option value="Corporate"></option></datalist></div>
+    <div class="col-md-6"><label class="form-label" for="provider_name">Provider name *</label><input class="form-control" id="provider_name" required></div>
+    <div class="col-md-6"><label class="form-label" for="award_amount">Award amount (text, INR)</label><input class="form-control" id="award_amount" placeholder="e.g. Up to ₹50,000 per year"></div>
+    <div class="col-12"><label class="form-label" for="description">Description *</label><textarea class="form-control" id="description" rows="3" required></textarea></div>
+
+    <div class="col-md-6"><label class="form-label">Eligible education levels</label><div class="border rounded p-2 checkbox-grid">{% for level in ['Class 10','Class 12','Diploma','Undergraduate','Postgraduate','Doctorate','Other'] %}<div class="form-check"><input class="form-check-input" type="checkbox" name="education_levels" value="{{ level }}" id="lvl{{ loop.index }}"><label class="form-check-label small" for="lvl{{ loop.index }}">{{ level }}</label></div>{% endfor %}</div></div>
+    <div class="col-md-6"><label class="form-label">Eligible categories</label><div class="border rounded p-2 checkbox-grid">{% for cat in ['General','OBC','SC','ST','EWS','Minority','Other'] %}<div class="form-check"><input class="form-check-input" type="checkbox" name="eligible_categories" value="{{ cat }}" id="cat{{ loop.index }}"><label class="form-check-label small" for="cat{{ loop.index }}">{{ cat }}</label></div>{% endfor %}</div></div>
+    <div class="col-md-4"><label class="form-label" for="eligible_courses">Eligible courses (comma separated)</label><input class="form-control" id="eligible_courses" placeholder="Leave blank for any course"></div>
+    <div class="col-md-4"><label class="form-label" for="eligible_states">Eligible states (comma separated)</label><input class="form-control" id="eligible_states" placeholder="Leave blank for all India"></div>
+    <div class="col-md-4"><label class="form-label">Gender requirement (only if applicable)</label><div class="d-flex flex-wrap gap-3">{% for g in ['Any','Male','Female','Transgender'] %}<div class="form-check"><input class="form-check-input" type="checkbox" name="eligible_genders" value="{{ g }}" id="gen{{ loop.index }}"><label class="form-check-label small" for="gen{{ loop.index }}">{{ g }}</label></div>{% endfor %}</div></div>
+
+    <div class="col-md-4"><label class="form-label" for="minimum_percentage">Minimum percentage</label><input type="number" min="0" max="100" step="0.01" class="form-control" id="minimum_percentage"></div>
+    <div class="col-md-4"><label class="form-label" for="maximum_family_income">Maximum family income (INR)</label><input type="number" min="0" class="form-control" id="maximum_family_income"></div>
+    <div class="col-md-4"><label class="form-label" for="required_documents">Required documents (comma separated)</label><input class="form-control" id="required_documents"></div>
+    <div class="col-md-6"><label class="form-label" for="application_start_date">Application start date *</label><input type="date" class="form-control" id="application_start_date"></div>
+    <div class="col-md-6"><label class="form-label" for="application_deadline">Application deadline *</label><input type="date" class="form-control" id="application_deadline"></div>
+
+    <div class="col-12"><label class="form-label">Additional eligibility conditions (optional)</label><div id="conditionsContainer"></div><button type="button" class="btn btn-sm btn-outline-secondary" id="addCondition"><i class="bi bi-plus me-1"></i>Add condition</button><div class="form-text">Field may be a student or education field (e.g. annual_family_income); operators: eq, ne, gte, lte, in.</div></div>
+
+    <div class="col-md-6"><label class="form-label" for="official_source_url">Official source URL * (required to publish)</label><input type="url" class="form-control" id="official_source_url" placeholder="https://..."><div class="invalid-feedback" data-for="official_source_url"></div></div>
+    <div class="col-md-6"><label class="form-label" for="official_application_url">Official application URL</label><input type="url" class="form-control" id="official_application_url" placeholder="https://..."></div>
+    <div class="col-md-4"><label class="form-label" for="verification_status">Verification status</label><select class="form-select" id="verification_status"><option value="pending">Pending</option><option value="verified">Verified (checked against source)</option><option value="unverified">Unverified</option></select></div>
+    <div class="col-md-4"><label class="form-label" for="is_active">Publish status</label><select class="form-select" id="is_active"><option value="false">Draft / inactive</option><option value="true">Active (published)</option></select><div class="form-text">Publishing requires a source URL.</div></div>
+    <div class="col-md-4"><label class="form-label" for="verification_notes">Verification notes</label><input class="form-control" id="verification_notes"></div>
+  </div>
+  <div class="mt-4 d-flex gap-2">
+    <button type="submit" class="btn btn-primary" id="scholarshipSubmit"><span class="btn-label">{% if mode == 'edit' %}Save changes{% else %}Create scholarship{% endif %}</span></button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('admin.admin_scholarships_page') }}">Cancel</a>
+  </div>
+</form>
+{% endmacro %}

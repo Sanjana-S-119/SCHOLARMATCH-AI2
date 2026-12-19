@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}ScholarMatch AI — Verified scholarship matches{% endblock %}
+{% block main_class %}p-0{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="badge rounded-pill hero-pill mb-3"><i class="bi bi-stars me-1"></i>Rule-based, transparent matching</span>
+        <h1 class="display-5 fw-bold hero-title">Find scholarships that actually fit your profile.</h1>
+        <p class="lead hero-text">ScholarMatch AI compares your education, income, category, state and course against verified scholarship criteria — and explains every match.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% if current_user.is_authenticated %}
+          <a href="{{ url_for('student.dashboard_page') }}" class="btn btn-primary btn-lg">Open dashboard <i class="bi bi-arrow-right ms-1"></i></a>
+          {% else %}
+          <a href="{{ url_for('auth.register_page') }}" class="btn btn-primary btn-lg">Create free account <i class="bi bi-arrow-right ms-1"></i></a>
+          <a href="{{ url_for('scholarships.scholarships_page') }}" class="btn btn-outline-primary btn-lg">Browse scholarships</a>
+          {% endif %}
+        </div>
+        <p class="small text-muted mt-4 mb-0"><i class="bi bi-info-circle me-1"></i>We help you discover and track. Applications are submitted on official portals, never automatically.</p>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-card card border-0 shadow-lg">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0">How matching works</h5>
+              <span class="badge bg-primary-subtle text-primary">INR</span>
+            </div>
+            <ol class="match-steps mb-0">
+              <li><strong>Add your details once.</strong> Profile and education are stored in MongoDB.</li>
+              <li><strong>We check verified criteria.</strong> Levels, marks, income, category, state and course.</li>
+              <li><strong>You see the reasoning.</strong> Match reasons and missing requirements are saved for you.</li>
+              <li><strong>Track your progress.</strong> Move from interested to applied on your own terms.</li>
+            </ol>
+            <div class="alert alert-light border small mt-4 mb-0"><i class="bi bi-shield-check me-1"></i>No eligibility guarantee is made. Always confirm details on the official source.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container py-5">
+  <h2 class="text-center section-title mb-4">Built for clarity, not guesswork</h2>
+  <div class="row g-4">
+    <div class="col-md-4"><div class="card feature-card h-100"><div class="card-body"><i class="bi bi-funnel feature-icon"></i><h5>Real filters</h5><p class="text-muted mb-0">Every search, filter and sort runs against the live scholarship database.</p></div></div></div>
+    <div class="col-md-4"><div class="card feature-card h-100"><div class="card-body"><i class="bi bi-shield-check feature-icon"></i><h5>Verified records</h5><p class="text-muted mb-0">Only administrator-verified, active scholarships are recommended. Empty database means an honest empty state.</p></div></div></div>
+    <div class="col-md-4"><div class="card feature-card h-100"><div class="card-body"><i class="bi bi-journal-check feature-icon"></i><h5>Application tracking</h5><p class="text-muted mb-0">Keep notes and a status timeline. No fake external submissions.</p></div></div></div>
+  </div>
+</section>
+{% endblock %}

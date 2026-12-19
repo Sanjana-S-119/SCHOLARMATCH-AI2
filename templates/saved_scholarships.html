@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% from 'partials/_macros.html' import loading, empty_state %}
+{% block title %}Saved scholarships — ScholarMatch AI{% endblock %}
+{% block main_class %}dashboard-main{% endblock %}
+{% set active = 'saved' %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row g-0">
+    <div class="col-lg-2">{% include 'partials/_sidebar.html' %}</div>
+    <div class="col-lg-10 p-3 p-lg-4">
+      <h1 class="h3 fw-bold mb-1">Saved scholarships</h1><p class="text-muted">Bookmarks saved in your account, available after login.</p>
+      <div id="savedAlert"></div>
+      {{ loading(id='savedLoading', label='Loading saved scholarships…') }}
+      <div id="savedList" class="row g-3" style="display:none"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/recommendations.js') }}"></script>{% endblock %}

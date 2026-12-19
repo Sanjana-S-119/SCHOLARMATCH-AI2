@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Verify email — ScholarMatch AI{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 620px">
+  <div class="card auth-card shadow-sm">
+    <div class="card-body p-4 text-center">
+      <i class="bi bi-envelope-check auth-icon"></i>
+      <h2 class="fw-bold">Verify your email</h2>
+      <p class="text-muted" id="verifyMessage">Click the button below to confirm your email address.</p>
+      <button class="btn btn-primary" id="verifyBtn" data-token="{{ token }}">Verify email</button>
+      <button class="btn btn-outline-secondary" id="resendBtn">Resend verification email</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}

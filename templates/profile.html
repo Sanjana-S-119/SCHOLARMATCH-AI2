@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}My profile — ScholarMatch AI{% endblock %}
+{% block main_class %}dashboard-main{% endblock %}
+{% set active = 'profile' %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row g-0">
+    <div class="col-lg-2">{% include 'partials/_sidebar.html' %}</div>
+    <div class="col-lg-10 p-3 p-lg-4">
+      <h1 class="h3 fw-bold mb-1">Student profile</h1>
+      <p class="text-muted">Accurate details produce more reliable eligibility explanations.</p>
+      <div id="profileAlert"></div>
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="card">
+            <div class="card-body">
+              <form id="profileForm" novalidate>
+                <h5 class="mb-3">Personal &amp; family details</h5>
+                <div class="row g-3">
+                  <div class="col-md-6"><label class="form-label" for="full_name">Full name</label><input class="form-control" id="full_name" name="full_name"><div class="invalid-feedback" data-for="full_name"></div></div>
+                  <div class="col-md-6"><label class="form-label" for="email">Email (read only)</label><input class="form-control" id="email" disabled></div>
+                  <div class="col-md-4"><label class="form-label" for="date_of_birth">Date of birth</label><input type="date" class="form-control" id="date_of_birth" name="date_of_birth"></div>
+                  <div class="col-md-4"><label class="form-label" for="gender">Gender</label><select class="form-select" id="gender" name="gender"><option value="">Prefer not to say</option><option>Male</option><option>Female</option><option>Transgender</option><option>Other</option></select></div>
+                  <div class="col-md-4"><label class="form-label" for="phone_number">Phone number</label><input class="form-control" id="phone_number" name="phone_number" inputmode="tel"></div>
+                  <div class="col-md-4"><label class="form-label" for="state">State</label><input class="form-control" id="state" name="state"></div>
+                  <div class="col-md-4"><label class="form-label" for="district">District</label><input class="form-control" id="district" name="district"></div>
+                  <div class="col-md-4"><label class="form-label" for="community_category">Community category</label><select class="form-select" id="community_category" name="community_category"><option value="">Select</option><option>General</option><option>OBC</option><option>SC</option><option>ST</option><option>EWS</option><option>Minority</option><option>Other</option></select></div>
+                  <div class="col-md-4"><label class="form-label" for="annual_family_income">Annual family income (INR)</label><input type="number" min="0" class="form-control" id="annual_family_income" name="annual_family_income"></div>
+                  <div class="col-md-4"><label class="form-label" for="first_graduate_status">First graduate in family</label><select class="form-select" id="first_graduate_status" name="first_graduate_status"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select></div>
+                  <div class="col-md-4"><label class="form-label" for="disability_status">Disability status</label><select class="form-select" id="disability_status" name="disability_status"><option value="">Prefer not to say</option><option value="true">Yes</option><option value="false">No</option></select></div>
+                </div>
+                <div class="mt-4 d-flex gap-2"><button class="btn btn-primary" type="submit" id="profileSubmit"><span class="btn-label">Save profile</span></button><a class="btn btn-outline-secondary" href="{{ url_for('student.education_page') }}">Next: education</a></div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card mb-4">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-shield-check me-2"></i>Email verification</h5>
+              <p class="small text-muted" id="verificationStatus">Checking status…</p>
+              <button class="btn btn-sm btn-outline-primary" id="resendVerification">Resend verification email</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-key me-2"></i>Change password</h5>
+              <form id="passwordForm" novalidate>
+                <div class="mb-2"><label class="form-label small" for="current_password">Current password</label><input type="password" class="form-control" id="current_password"></div>
+                <div class="mb-2"><label class="form-label small" for="new_password">New password</label><input type="password" class="form-control" id="new_password"></div>
+                <div class="form-text mb-3">Use 8+ characters including upper, lower, number and symbol.</div>
+                <button class="btn btn-sm btn-outline-primary w-100" type="submit" id="passwordSubmit"><span class="btn-label">Change password</span></button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}
